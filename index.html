@@ -11,6 +11,9 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:image" content="https://m0liner.github.io/img/esfera.jpg">
 <title>MOLI</title>
+<link rel="alternate" hreflang="es" href="https://m0liner.github.io/">
+<link rel="alternate" hreflang="en" href="https://m0liner.github.io/en.html">
+<link rel="alternate" hreflang="x-default" href="https://m0liner.github.io/">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -530,14 +533,27 @@ footer{background:var(--tinta);color:var(--lima-pop);font-size:14px}
   .about .txt{justify-self:center}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---------- IDIOMA (ES / EN) ---------- */
+.lang{font:700 12px/1 var(--body);letter-spacing:.12em;text-decoration:none;color:var(--lima-pop);border:2px solid currentColor;border-radius:999px;padding:.55em .9em;transition:background .4s ease,color .4s ease,border-color .4s ease}
+.lang:hover{background:var(--lima-pop);border-color:var(--lima-pop);color:var(--tinta)}
+.nav .lang{position:absolute;right:var(--gutter-r);top:50%;translate:0 -50%}
+.nav.alt .lang{color:var(--tinta)}
+.nav.alt .lang:hover{background:var(--tinta);border-color:var(--tinta);color:var(--lima-pop)}
+#v-inicio{position:relative}
+.lang-m{display:none;position:absolute;z-index:2;top:12px;right:var(--gutter-r);color:var(--tinta)}
+.lang-m:hover{background:var(--tinta);border-color:var(--tinta);color:var(--lima-pop)}
+@media (max-width:820px){.nav .lang{display:none}.lang-m{display:inline-block}}
+.f-lang{color:inherit;text-decoration:none;font-weight:600;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:2px;transition:background-size .4s ease}
+.f-lang:hover{background-size:100% 1px}
 </style>
 </head>
 <body>
-<nav class="nav" aria-label="Secciones"><div class="wrap" id="nav"></div></nav>
+<nav class="nav" aria-label="Secciones"><div class="wrap" id="nav"></div><a class="lang" data-lang href="en.html" hreflang="en" lang="en" aria-label="Read in English">EN</a></nav>
 
 <main>
   <!-- INICIO -->
   <section class="view" id="v-inicio">
+    <a class="lang lang-m" data-lang href="en.html" hreflang="en" lang="en" aria-label="Read in English">EN</a>
     <div class="hero wrap">
       <div class="orb reveal">
         <video autoplay muted loop playsinline poster="img/esfera.jpg" aria-hidden="true"><source src="img/esfera.mp4" type="video/mp4"></video>
@@ -627,6 +643,7 @@ footer{background:var(--tinta);color:var(--lima-pop);font-size:14px}
     </div>
   </div>
   <div class="wrap f-legal">
+    <a class="f-lang" data-lang href="en.html" hreflang="en" lang="en">English version →</a>
     <span>© <span id="yr">2026</span> Lucía Molinero Muñoz (Moli). Todos los derechos reservados.</span>
     <span>Todas las imágenes y diseños son propiedad de su autora o de sus respectivos clientes. No se permite su reproducción sin autorización.</span>
   </div>
@@ -1119,6 +1136,12 @@ document.addEventListener('click', e=>{
   try{ navigator.clipboard.writeText(t).then(done).catch(()=>sel(b)); }catch(_){ sel(b); }
 });
 function sel(b){ const r=document.createRange(); r.selectNodeContents(b); const s=getSelection(); s.removeAllRanges(); s.addRange(r); }
+
+/* cambio de idioma: se mantiene la sección en la que estás */
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-lang]'); if (!a) return;
+  e.preventDefault(); location.href = a.getAttribute('href') + location.hash;
+});
 </script>
 </body>
 </html>
