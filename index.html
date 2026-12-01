@@ -707,13 +707,13 @@ const SITE = {
     {id:"film",        name:"Film",        c:"#8b8a86", img:"img/foto-film.jpg", pos:"78% center", band:"img/banda-film.jpg", bandPos:"center top",
       series:[
         {title:"35mm · Sep-Nov 2026", rows:[
-          [["ninos",1.484],["derribo",.674],["renfe",1.484]],
-          [["guitarrista",1.484],["bandera",1.484]],
-          [["barcos",1.49],["puerta",.674],["espejo",1.493]],
-          [["metro",1.515],["sombra",1.535]],
-          [["cigarro",1.484],["desguace-1",1.484]],
-          [["desguace-2",1.518],["h100",1.488]],
-        ].map(r=>r.map(([n,ar])=>({src:`img/film/35-${n}.jpg`, ar})))},
+          /* previsualización en cuadrado (se recorta con object-fit); al abrirla se ve entera */
+          [["renfe"],["derribo","center 40%"],["espejo","0% center"]],
+          [["guitarrista"],["ninos","60% center"],["bandera","40% center"]],
+          [["barcos"],["h100","60% center"]],
+          [["metro"],["cigarro","45% center"],["puerta","center 55%"]],
+          [["desguace-1"],["sombra","90% center"],["desguace-2"]],
+        ].map(r=>({cls:"half", items:r.map(([n,pos])=>({src:`img/film/35-${n}.jpg`, ar:1, pos}))}))},
         {title:"120mm · Jul-Ago 2026", rows:[
           {cls:"half", items:[2,3,4].map(n=>({src:`img/film/120-${n}.jpg`, ar:1}))},
           {cls:"half", items:[5,6,7].map(n=>({src:`img/film/120-${n}.jpg`, ar:1}))},
